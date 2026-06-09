@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Filme</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>Editar Filme</h1>
+
+        <form method="POST">
+
+            <input type="text"
+                   name="titulo"
+                   value="{{ filme.titulo }}"
+                   required>
+
+            <input type="text"
+                   name="genero"
+                   value="{{ filme.genero }}"
+                   required>
+
+            <input type="number"
+                   name="ano"
+                   value="{{ filme.ano }}"
+                   required>
+
+            <input type="number"
+                   step="0.1"
+                   name="nota"
+                   value="{{ filme.nota }}"
+                   required>
+
+            <textarea name="descricao">
+{{ filme.descricao }}
+            </textarea>
+
+            <button type="submit">
+                Atualizar
+            </button>
+
+        </form>
+
+        <a href="/">Voltar</a>
+
+    </div>
+
+</body>
+</html>
